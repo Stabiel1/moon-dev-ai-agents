@@ -590,7 +590,7 @@ transformers==4.47.1
 trio==0.25.0
 trio-websocket==0.11.1
 tweepy==4.14.0
-twikit==2.2.1
+twikit>=2.2.5
 twilio==9.4.4
 typeguard==4.4.4
 typer==0.15.1

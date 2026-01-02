@@ -69,6 +69,7 @@ async def main():
         USERNAME = os.getenv('TWITTER_USERNAME')
         EMAIL = os.getenv('TWITTER_EMAIL')
         PASSWORD = os.getenv('TWITTER_PASSWORD')
+        TOTP_SECRET = os.getenv('TWITTER_TOTP_SECRET')
 
         if not all([USERNAME, EMAIL, PASSWORD]):
             cprint("❌ Error: Missing Twitter credentials in .env file!", "red")
@@ -88,14 +89,20 @@ async def main():
         await client.login(
             auth_info_1=USERNAME,
             auth_info_2=EMAIL,
-            password=PASSWORD
+            password=PASSWORD,
+            totp_secret=TOTP_SECRET
         )
 
         time.sleep(2)  # Small delay after login
 
         # Save cookies
-        client.save_cookies("cookies.json")
-        cprint("✅ Login successful! Cookies saved.", "green")
+        # Get path for cookies relative to project root
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        project_root = os.path.dirname(os.path.dirname(script_dir))
+        cookies_path = os.path.join(project_root, "cookies.json")
+        
+        client.save_cookies(cookies_path)
+        cprint(f"✅ Login successful! Cookies saved to {cookies_path}", "green")
         cprint("🚀 You can now use other scripts that require Twitter login!", "green")
 
     except BadRequest as e:

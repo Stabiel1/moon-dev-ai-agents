@@ -312,20 +312,30 @@ class SentimentAgent:
     def init_twitter_client(self):
         """Initialize Twitter client using saved cookies"""
         try:
-            if not os.path.exists("cookies.json"):
-                cprint("❌ No cookies.json found! Please run twitter_login.py first", "red")
+            # Get path for cookies relative to project root
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            project_root = os.path.dirname(os.path.dirname(script_dir))
+            cookies_path = os.path.join(project_root, "cookies.json")
+
+            if not os.path.exists(cookies_path):
+                cprint(f"❌ No cookies.json found at {cookies_path}! Please run twitter_login.py first", "red")
                 sys.exit(1)
 
             cprint("🌙 Moon Dev's Sentiment Agent starting up...", "cyan")
             client = Client()
-            client.load_cookies("cookies.json")
+            client.load_cookies(cookies_path)
             cprint("🚀 Moon Dev's cookies loaded successfully! Time to fly to the moon! 🌙", "green")
             return client
 
         except Exception as e:
             cprint(f"❌ Error initializing client: {str(e)}", "red")
-            if os.path.exists("cookies.json"):
-                os.remove("cookies.json")
+            # Get path for cookies relative to project root
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            project_root = os.path.dirname(os.path.dirname(script_dir))
+            cookies_path = os.path.join(project_root, "cookies.json")
+            
+            if os.path.exists(cookies_path):
+                os.remove(cookies_path)
                 cprint("🗑️ Removed invalid cookies file", "yellow")
                 cprint("🔄 Please run twitter_login.py again", "yellow")
             sys.exit(1)
